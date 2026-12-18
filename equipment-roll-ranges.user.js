@@ -2,7 +2,7 @@
 // ==UserScript==
 // @name         Torn - Equipment Roll Ranges
 // @namespace    torn-equipment-roll-ranges
-// @version      1.9.12
+// @version      1.9.13
 // @description  Combined weapon, armour and Ranked War bonus grading with adaptive inventory alignment.
 // @match        https://www.torn.com/item.php*
 // @match        https://www.torn.com/displaycase.php*
@@ -62,11 +62,11 @@
     "Minigun": [72,77,28,33],
     "MP 40": [37,42,41,46],
     "MP5 Navy": [45,50,51,56],
-    "Negev NG-5": [69,74,35,40],
-    "Neutrilux 2000": [59,64,25,30],
+    "Negev NG-5": [68,73,36,41],
+    "Neutrilux 2000": [59,64,24,29],
     "Nock Gun": [95,100,45,50],
     "P90": [48,53,51,56],
-    "PKM": [76,79,49,51],
+    "PKM": [70,75,45,50],
     "Prototype": [68,73,36,41],
     "Rheinmetall MG 3": [66,71,36,41],
     "Sawed-Off Shotgun": [41,46,63,68],
@@ -208,6 +208,7 @@
     "Hazmat Suit": [10,15],
     "Hiking Boots": [24,29],
     "Kevlar Gloves": [32,37],
+    "Kevlar Lab Coat": [32,37],
     "Liquid Body Armor": [40,45],
     "Medieval Helmet": [25,30],
     "Motorcycle Helmet": [30,35],
@@ -1605,7 +1606,7 @@
   update();
 
   console.info(
-    '[Torn Equipment Roll Ranges] v1.9.12 loaded.\n' +
+    '[Torn Equipment Roll Ranges] v1.9.13 loaded.\n' +
     Object.keys(weapons).length + ' weapon stat entries\n' +
     Object.keys(armour).length + ' armour stat entries\n' +
     Object.keys(weaponBonuses).length + ' weapon bonus entries\n' +
