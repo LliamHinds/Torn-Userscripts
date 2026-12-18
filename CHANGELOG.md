@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.0-rc.1
+- Add Ban Hammer standard ranges; expand six documented RW bonus bounds and add three bonus aliases.
+- Preserve Display Case and inventory layout, including Cortex compatibility.
+- Check literal range tables for duplicate names and reversed or invalid bounds.
+- Unknown or conflicting ranges remain unresolved; China Lake, Bolt Gun, Millwall Brick and Nightstick lack confirmed standard bounds. Spectre bonus units and item-specific Shock grading require further evidence.
+- Browser regression testing and CI confirmation required before stable release.
+
 ## 1.9.15 (development)
 - Add SMAW Launcher, four M'aol armour pieces and Starshield Breastplate; correct Scalpel and Wand of Destruction accuracy using individual Wiki pages.
 - 1.9.13–1.9.14: update selected weapon ranges; add Spectre defence, Kevlar Lab Coat and Toxin/Smash entries. Remaining uncertain ranges require verification.
