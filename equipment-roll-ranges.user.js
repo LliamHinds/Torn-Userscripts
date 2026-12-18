@@ -2,7 +2,7 @@
 // ==UserScript==
 // @name         Torn - Equipment Roll Ranges
 // @namespace    torn-equipment-roll-ranges
-// @version      2.0.0-rc.1
+// @version      2.0.0-rc.2
 // @description  Combined weapon, armour and Ranked War bonus grading with adaptive inventory alignment.
 // @match        https://www.torn.com/item.php*
 // @match        https://www.torn.com/displaycase.php*
@@ -1500,9 +1500,14 @@
       }
       const icons = [...block.querySelectorAll('.iconsbonuses > span.bonus-attachment-icons[title]')];
       const rarity = getRarity(tile);
-      const signature = JSON.stringify([name,rarity,stats.textContent,icons.map(i=>i.title)]);
+      const statValue = node => node?.querySelector('.label-value')?.textContent.trim() || '';
+      const signature = JSON.stringify([name,rarity,statValue(damage),statValue(accuracy),statValue(defence),icons.map(i=>i.title)]);
       const old = displayCache.get(tile);
-      if (old?.signature === signature && old.block === block && old.panel.isConnected) continue;
+      if (old?.signature === signature && old.panel.isConnected && old.panel.parentElement === tile) {
+        if (old.panel.previousElementSibling !== block) block.insertAdjacentElement('afterend',old.panel);
+        old.block = block;
+        continue;
+      }
       tile.querySelector('.ter-display-panel')?.remove();
       const panel = document.createElement('div');
       panel.className = 'ter-display-panel';
@@ -1619,7 +1624,7 @@
   update();
 
   console.info(
-    '[Torn Equipment Roll Ranges] v2.0.0-rc.1 loaded.\n' +
+    '[Torn Equipment Roll Ranges] v2.0.0-rc.2 loaded.\n' +
     Object.keys(weapons).length + ' weapon stat entries\n' +
     Object.keys(armour).length + ' armour stat entries\n' +
     Object.keys(weaponBonuses).length + ' weapon bonus entries\n' +
