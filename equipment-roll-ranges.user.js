@@ -2,7 +2,7 @@
 // ==UserScript==
 // @name         Torn - Equipment Roll Ranges
 // @namespace    torn-equipment-roll-ranges
-// @version      1.9.8
+// @version      1.9.9
 // @description  Combined weapon, armour and Ranked War bonus grading with adaptive inventory alignment.
 // @match        https://www.torn.com/item.php*
 // @match        https://www.torn.com/displaycase.php*
@@ -271,6 +271,17 @@
   // ==========================================
 
   const weaponBonuses = {
+    // Unique bonuses: Superior only, documented Wiki observations.
+    "Blindfire": [15,20,NaN,NaN,NaN,NaN],
+    "Burn": [30,50,NaN,NaN,NaN,NaN],
+    "Demoralized": [20,23,NaN,NaN,NaN,NaN],
+    "Emasculate": [15,16,NaN,NaN,NaN,NaN],
+    "Freeze": [20,26,NaN,NaN,NaN,NaN],
+    "Hazardous": [20,31,NaN,NaN,NaN,NaN],
+    "Laceration": [35,45,NaN,NaN,NaN,NaN],
+    "Poisoned": [85,100,NaN,NaN,NaN,NaN],
+    "Spray": [20,24,NaN,NaN,NaN,NaN],
+
     "Achilles": [50,73,75,112,113,169],
     "Assassinate": [50,70,70,100,100,148],
     "Backstab": [30,43,37,64,44,96],
