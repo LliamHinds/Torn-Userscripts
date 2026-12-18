@@ -2,7 +2,7 @@
 // ==UserScript==
 // @name         Torn - Equipment Roll Ranges
 // @namespace    torn-equipment-roll-ranges
-// @version      1.9.7
+// @version      1.9.8
 // @description  Combined weapon, armour and Ranked War bonus grading with adaptive inventory alignment.
 // @match        https://www.torn.com/item.php*
 // @match        https://www.torn.com/displaycase.php*
@@ -338,8 +338,8 @@
     "Assault Body": ["Impenetrable",20,29],
     "Assault Helmet": ["Impenetrable",20,29],
     "Assault Pants": ["Impenetrable",20,29],
-    "Assault Gloves": ["Impenetrable",20,28],
-    "Assault Boots": ["Impenetrable",20,27],
+    "Assault Gloves": ["Impenetrable",20,29],
+    "Assault Boots": ["Impenetrable",20,29],
 
     // RIOT
 
@@ -352,9 +352,9 @@
     // DUNE
 
     "Dune Vest": ["Insurmountable",30,39],
-    "Dune Helmet": ["Insurmountable",30,38],
+    "Dune Helmet": ["Insurmountable",30,39],
     "Dune Pants": ["Insurmountable",30,39],
-    "Dune Gloves": ["Insurmountable",30,36],
+    "Dune Gloves": ["Insurmountable",30,39],
     "Dune Boots": ["Insurmountable",30,39],
 
     // DELTA
@@ -392,9 +392,9 @@
     // EOD
 
     "EOD Apron": ["Impassable",20,28],
-    "EOD Helmet": ["Impassable",20,27],
+    "EOD Helmet": ["Impassable",20,28],
     "EOD Pants": ["Impassable",20,28],
-    "EOD Gloves": ["Impassable",20,27],
+    "EOD Gloves": ["Impassable",20,28],
     "EOD Boots": ["Impassable",20,29],
 
     // SPECTRE
@@ -869,7 +869,9 @@
 
     const match = normalize(name) === 'execute'
       ? description.match(/\bbelow\s+(\d+(?:\.\d+)?)\s*(%)/i)
-      : description.match(/^\+?(\d+(?:\.\d+)?)\s*(%)?/);
+      : normalize(name) === 'disarm'
+        ? description.match(/^(\d+(?:\.\d+)?)\s*(?:turns?\b)/i)
+        : description.match(/^\+?(\d+(?:\.\d+)?)\s*(%)/);
 
     return {
       name,
