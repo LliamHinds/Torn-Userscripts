@@ -2,7 +2,7 @@
 // ==UserScript==
 // @name         Torn - Equipment Roll Ranges
 // @namespace    torn-equipment-roll-ranges
-// @version      1.9.6
+// @version      1.9.7
 // @description  Combined weapon, armour and Ranked War bonus grading with adaptive inventory alignment.
 // @match        https://www.torn.com/item.php*
 // @match        https://www.torn.com/displaycase.php*
@@ -299,31 +299,31 @@
     "Grace": [20,36,36,55,60,84],
     "Home Run": [50,59,60,74,71,93],
     "Irradiate": [NaN,NaN,NaN,NaN,NaN,NaN],
-    "Motivation": [15,19,19,25,26,35],
-    "Paralyze": [5,8,NaN,NaN,17,18],
-    "Paralyzed": [5,8,NaN,NaN,17,18],
-    "Parry": [50,59,62,71,71,87],
-    "Penetrate": [25,29,30,37,38,49],
-    "Plunder": [20,25,26,33,36,49],
-    "Powerful": [15,21,22,32,33,49],
-    "Proficience": [20,28,29,38,44,59],
+    "Motivation": [15,19,19,25,25,35],
+    "Paralyze": [5,8,8,12,13,18],
+    "Paralyzed": [5,8,8,12,13,18],
+    "Parry": [50,60,60,74,71,95],
+    "Penetrate": [25,30,30,37,38,49],
+    "Plunder": [20,26,26,35,35,50],
+    "Powerful": [15,22,22,32,33,50],
+    "Proficience": [20,28,28,39,40,59],
     "Puncture": [15,20,20,27,28,38],
-    "Quicken": [50,88,91,149,154,245],
-    "Rage": [4,6,4,10,11,18],
+    "Quicken": [50,89,90,149,150,245],
+    "Rage": [4,6,4,11,11,18],
     "Revitalize": [10,13,13,17,18,24],
-    "Roshambo": [50,69,76,90,NaN,NaN],
-    "Slow": [20,28,29,42,43,64],
+    "Roshambo": [50,73,75,107,113,160],
+    "Slow": [20,29,29,42,43,64],
     "Smurf": [1,1,2,3,3,5],
-    "Specialist": [20,27,28,38,40,52],
-    "Stricken": [30,43,44,54,85,99],
-    "Stun": [10,15,16,23,25,40],
-    "Suppress": [25,31,33,40,NaN,NaN],
-    "Sure Shot": [3,4,5,8,8,11],
-    "Throttle": [50,71,76,105,119,170],
-    "Warlord": [15,19,20,27,28,45],
-    "Weaken": [20,28,29,40,44,63],
-    "Wind-up": [125,145,145,167,177,221],
-    "Wither": [20,28,29,42,43,63]
+    "Specialist": [20,28,28,39,40,59],
+    "Stricken": [30,43,44,63,74,99],
+    "Stun": [10,16,16,25,25,40],
+    "Suppress": [25,32,32,42,43,51],
+    "Sure Shot": [3,4,5,8,8,12],
+    "Throttle": [50,74,75,111,113,170],
+    "Warlord": [15,20,20,27,28,45],
+    "Weaken": [20,29,29,42,43,63],
+    "Wind-up": [125,145,145,174,175,221],
+    "Wither": [20,29,29,42,43,64]
   };
 
   // ==========================================
@@ -1588,7 +1588,7 @@
   update();
 
   console.info(
-    '[Torn Equipment Roll Ranges] v1.9.6 loaded.\n' +
+    '[Torn Equipment Roll Ranges] v1.9.7 loaded.\n' +
     Object.keys(weapons).length + ' weapon stat entries\n' +
     Object.keys(armour).length + ' armour stat entries\n' +
     Object.keys(weaponBonuses).length + ' weapon bonus entries\n' +
