@@ -2,7 +2,7 @@
 // ==UserScript==
 // @name         Torn - Equipment Roll Ranges
 // @namespace    torn-equipment-roll-ranges
-// @version      1.9.13
+// @version      1.9.14
 // @description  Combined weapon, armour and Ranked War bonus grading with adaptive inventory alignment.
 // @match        https://www.torn.com/item.php*
 // @match        https://www.torn.com/displaycase.php*
@@ -45,7 +45,7 @@
     "Benelli M4 Super": [59,64,55,60],
     "Bushmaster Carbon 15": [50,55,57,62],
     "Dual Bushmasters": [76,81,47,52],
-    "Dual MP5s": [78,83,46,51],
+    "Dual MP5s": [78,83,45,50],
     "Dual P90s": [77,82,45,50],
     "Dual TMPs": [79,84,40,45],
     "Dual Uzis": [80,85,36,41],
@@ -103,7 +103,7 @@
     "Lorcin 380": [27,32,41,46],
     "Luger": [35,40,48,53],
     "Magnum": [55,60,38,43],
-    "Milkor MGL": [74,79,39,44],
+    "Milkor MGL": [73,78.75,40,45],
     "MP5k": [42,47,52,57],
     "Pink Mac-10": [74,79,45,50],
     "Qsz-92": [62,67,53,58],
@@ -230,7 +230,8 @@
     Marauder: [52,57,"Face Mask","Body"],
     Sentinel: [53,58,"Helmet","Apron"],
     Vanguard: [48,53,"Respirator","Body"],
-    EOD: [55,60,"Helmet","Apron"]
+    EOD: [55,60,"Helmet","Apron"],
+    Spectre: [48,53,"Helmet","Body"]
   };
 
   for (const [set, data] of Object.entries(armourSets)) {
@@ -282,6 +283,8 @@
     "Laceration": [35,45,NaN,NaN,NaN,NaN],
     "Poisoned": [85,100,NaN,NaN,NaN,NaN],
     "Spray": [20,24,NaN,NaN,NaN,NaN],
+    "Toxin": [30,44,NaN,NaN,NaN,NaN],
+    "Smash": [100,100,NaN,NaN,NaN,NaN],
 
     "Achilles": [50,73,75,112,113,169],
     "Assassinate": [50,70,70,100,100,148],
@@ -1606,7 +1609,7 @@
   update();
 
   console.info(
-    '[Torn Equipment Roll Ranges] v1.9.13 loaded.\n' +
+    '[Torn Equipment Roll Ranges] v1.9.14 loaded.\n' +
     Object.keys(weapons).length + ' weapon stat entries\n' +
     Object.keys(armour).length + ' armour stat entries\n' +
     Object.keys(weaponBonuses).length + ' weapon bonus entries\n' +
