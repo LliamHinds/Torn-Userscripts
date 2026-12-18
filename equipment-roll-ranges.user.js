@@ -2,7 +2,7 @@
 // ==UserScript==
 // @name         Torn - Equipment Roll Ranges
 // @namespace    torn-equipment-roll-ranges
-// @version      1.9.4
+// @version      1.9.5
 // @description  Combined weapon, armour and Ranked War bonus grading with adaptive inventory alignment.
 // @match        https://www.torn.com/item.php*
 // @match        https://www.torn.com/displaycase.php*
@@ -1446,6 +1446,7 @@
     @media (max-width:600px) {ul.display-cabinet {grid-template-columns:repeat(3,minmax(0,1fr))!important}}
     ul.display-cabinet > li.ter-display {height:auto!important;min-height:0!important}
     .ter-display-panel {position:static!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:2px!important;width:104px!important;margin:1px auto!important;padding:0!important;box-sizing:border-box!important;--ter-card-width:104px}
+    .ter-display-panel.ter-reserve-bonus {padding-bottom:24px!important}
     .ter-display-stats {display:flex!important;justify-content:center!important;gap:4px!important;width:104px!important}
     .ter-display-stats > span {display:flex!important;flex-direction:column!important;align-items:center!important;position:static!important;width:49px!important;margin:0!important}
     .ter-display-stats .ter-stat {width:49px!important;min-width:49px!important;max-width:49px!important;flex:0 0 auto!important}
@@ -1493,9 +1494,27 @@
       const bonuses = icons.map(parseBonus).filter(Boolean);
       const ranges = isArmour ? bonuses.map(b=>getArmourRange(name,b)) : resolveWeaponRanges(bonuses,rarity);
       bonuses.forEach((b,i)=>panel.append(renderBonusCard(b,ranges[i])));
+      if (bonuses.length === 1 && tile.parentElement.querySelector('.ter-display-panel[data-bonus-count="2"]')) panel.classList.add('ter-reserve-bonus');
+      panel.dataset.bonusCount = String(bonuses.length);
       block.insertAdjacentElement('afterend',panel);
       setClass(tile,'ter-display',true);
       displayCache.set(tile,{signature,block,panel});
+    }
+    for (const list of document.querySelectorAll('ul.display-cabinet')) {
+      const rows = new Map();
+      for (const tile of list.children) {
+        if (!tile.matches('li')) continue;
+        const top = tile.offsetTop;
+        if (!rows.has(top)) rows.set(top,[]);
+        rows.get(top).push(tile);
+      }
+      for (const tiles of rows.values()) {
+        const panels = tiles.map(t=>t.querySelector('.ter-display-panel')).filter(Boolean);
+        const max = Math.max(0,...panels.map(p=>Number(p.dataset.bonusCount)||0));
+        for (const p of panels) {
+          setClass(p,'ter-reserve-bonus',max===2 && Number(p.dataset.bonusCount)===1);
+        }
+      }
     }
   }
 
@@ -1569,7 +1588,7 @@
   update();
 
   console.info(
-    '[Torn Equipment Roll Ranges] v1.9.4 loaded.\n' +
+    '[Torn Equipment Roll Ranges] v1.9.5 loaded.\n' +
     Object.keys(weapons).length + ' weapon stat entries\n' +
     Object.keys(armour).length + ' armour stat entries\n' +
     Object.keys(weaponBonuses).length + ' weapon bonus entries\n' +
