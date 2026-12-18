@@ -2,7 +2,7 @@
 // ==UserScript==
 // @name         Torn - Equipment Roll Ranges
 // @namespace    torn-equipment-roll-ranges
-// @version      1.9.14
+// @version      1.9.15
 // @description  Combined weapon, armour and Ranked War bonus grading with adaptive inventory alignment.
 // @match        https://www.torn.com/item.php*
 // @match        https://www.torn.com/displaycase.php*
@@ -104,6 +104,7 @@
     "Luger": [35,40,48,53],
     "Magnum": [55,60,38,43],
     "Milkor MGL": [73,78.75,40,45],
+    "SMAW Launcher": [76,81,42,47],
     "MP5k": [42,47,52,57],
     "Pink Mac-10": [74,79,45,50],
     "Qsz-92": [62,67,53,58],
@@ -182,13 +183,13 @@
     "Rusty Sword": [22,27,15,20],
     "Sai": [29,34,52,57],
     "Samurai Sword": [58,63,52,57],
-    "Scalpel": [56,61,47,52],
+    "Scalpel": [56,61,52,57],
     "Scimitar": [40,45,58,63],
     "Sledgehammer": [58,63,50,55],
     "Spear": [38,43,48,53],
     "Swiss Army Knife": [23,28,52,57],
     "Twin Tiger Hooks": [50,55,53,58],
-    "Wand of Destruction": [60,65,26,31],
+    "Wand of Destruction": [60,65,24,29],
     "Wooden Nunchaku": [22,27,59,64],
     "Wushu Double Axes": [53,58,51,56],
     "Yasukuni Sword": [65,70,49,54]
@@ -217,7 +218,12 @@
     "Safety Boots": [30,35],
     "Welding Helmet": [34,39],
     "WWII Helmet": [34,39],
-    "M'aol Visage": [38,43]
+    "M'aol Visage": [38,43],
+    "M'aol Spathe": [50,55],
+    "M'aol Britches": [50,55],
+    "M'aol Hooves": [50,55],
+    "M'aol Clawshields": [50,55],
+    "Starshield Breastplate": [39,44]
   };
 
   const armourSets = {
@@ -1609,7 +1615,7 @@
   update();
 
   console.info(
-    '[Torn Equipment Roll Ranges] v1.9.14 loaded.\n' +
+    '[Torn Equipment Roll Ranges] v1.9.15 loaded.\n' +
     Object.keys(weapons).length + ' weapon stat entries\n' +
     Object.keys(armour).length + ' armour stat entries\n' +
     Object.keys(weaponBonuses).length + ' weapon bonus entries\n' +
