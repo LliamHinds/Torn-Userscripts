@@ -2,7 +2,7 @@
 // ==UserScript==
 // @name         Torn - Equipment Roll Ranges
 // @namespace    torn-equipment-roll-ranges
-// @version      1.9.11
+// @version      1.9.12
 // @description  Combined weapon, armour and Ranked War bonus grading with adaptive inventory alignment.
 // @match        https://www.torn.com/item.php*
 // @match        https://www.torn.com/displaycase.php*
@@ -878,11 +878,14 @@
 
     const description = doc.body.textContent.trim();
 
-    const match = normalize(name) === 'execute'
+    const key = normalize(name);
+    const match = key === 'execute'
       ? description.match(/\bbelow\s+(\d+(?:\.\d+)?)\s*(%)/i)
-      : normalize(name) === 'disarm'
-        ? description.match(/^(\d+(?:\.\d+)?)\s*(?:turns?\b)/i)
-        : description.match(/^\+?(\d+(?:\.\d+)?)\s*(%)/);
+      : key === 'penetrate'
+        ? description.match(/^(?:Ignores?\s+)?(\d+(?:\.\d+)?)\s*(%)/i)
+        : key === 'disarm'
+          ? description.match(/^(\d+(?:\.\d+)?)\s*(turns?\b)/i)
+          : description.match(/^\+?(\d+(?:\.\d+)?)\s*(%)/);
 
     return {
       name,
@@ -1602,7 +1605,7 @@
   update();
 
   console.info(
-    '[Torn Equipment Roll Ranges] v1.9.11 loaded.\n' +
+    '[Torn Equipment Roll Ranges] v1.9.12 loaded.\n' +
     Object.keys(weapons).length + ' weapon stat entries\n' +
     Object.keys(armour).length + ' armour stat entries\n' +
     Object.keys(weaponBonuses).length + ' weapon bonus entries\n' +
