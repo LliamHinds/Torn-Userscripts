@@ -2,7 +2,7 @@
 // ==UserScript==
 // @name         Torn - Equipment Roll Ranges
 // @namespace    torn-equipment-roll-ranges
-// @version      1.9.3
+// @version      1.9.4
 // @description  Combined weapon, armour and Ranked War bonus grading with adaptive inventory alignment.
 // @match        https://www.torn.com/item.php*
 // @match        https://www.torn.com/displaycase.php*
@@ -1439,8 +1439,11 @@
   displayStyle.textContent = `
     ul.display-cabinet > li.ter-display .item-bonuses {height:auto!important;min-height:0!important;overflow:visible!important}
     ul.display-cabinet > li.ter-display .infobonuses {display:none!important}
-    ul.display-cabinet {display:flex!important;flex-wrap:wrap!important;align-items:flex-start!important}
-    ul.display-cabinet > li {float:none!important;clear:none!important;flex:0 0 16.6666667%!important;box-sizing:border-box!important}
+    ul.display-cabinet {display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;align-items:start!important;gap:0!important}
+    ul.display-cabinet::before, ul.display-cabinet::after {display:none!important;content:none!important}
+    ul.display-cabinet > li {float:none!important;clear:none!important;width:100%!important;min-width:0!important;max-width:none!important;margin:0!important;box-sizing:border-box!important}
+    @media (max-width:1000px) {ul.display-cabinet {grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+    @media (max-width:600px) {ul.display-cabinet {grid-template-columns:repeat(3,minmax(0,1fr))!important}}
     ul.display-cabinet > li.ter-display {height:auto!important;min-height:0!important}
     .ter-display-panel {position:static!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:2px!important;width:104px!important;margin:1px auto!important;padding:0!important;box-sizing:border-box!important;--ter-card-width:104px}
     .ter-display-stats {display:flex!important;justify-content:center!important;gap:4px!important;width:104px!important}
@@ -1479,7 +1482,7 @@
         const value = document.createElement('span');
         value.className = 'label-value';
         value.textContent = node.querySelector('.label-value')?.textContent || node.textContent;
-        cell.title = label;
+        cell.setAttribute('aria-label',label);
         cell.append(value);
         line.append(cell);
         return cell;
@@ -1566,7 +1569,7 @@
   update();
 
   console.info(
-    '[Torn Equipment Roll Ranges] v1.9.3 loaded.\n' +
+    '[Torn Equipment Roll Ranges] v1.9.4 loaded.\n' +
     Object.keys(weapons).length + ' weapon stat entries\n' +
     Object.keys(armour).length + ' armour stat entries\n' +
     Object.keys(weaponBonuses).length + ' weapon bonus entries\n' +
