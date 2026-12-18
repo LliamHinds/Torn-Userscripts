@@ -2,7 +2,7 @@
 // ==UserScript==
 // @name         Torn - Equipment Roll Ranges
 // @namespace    torn-equipment-roll-ranges
-// @version      1.9.15
+// @version      2.0.0-rc.1
 // @description  Combined weapon, armour and Ranked War bonus grading with adaptive inventory alignment.
 // @match        https://www.torn.com/item.php*
 // @match        https://www.torn.com/displaycase.php*
@@ -125,6 +125,7 @@
     // MELEE
 
     "Axe": [34,39,52,57],
+    "Ban Hammer": [27,32,58,63],
     "Baseball Bat": [16,21,57,62],
     "Blood Spattered Sickle": [36,41,55,60],
     "Bone Saw": [54,58,52,56],
@@ -297,13 +298,13 @@
     "Backstab": [30,43,37,64,44,96],
     "Berserk": [20,35,36,58,60,88],
     "Bleed": [20,30,31,46,48,72],
-    "Blindside": [25,39,40,62,73,97],
+    "Blindside": [25,39,40,62,63,97],
     "Bloodlust": [10,12,12,15,15,19],
     "Comeback": [50,70,70,99,102,138],
     "Conserve": [25,30,30,37,38,49],
     "Cripple": [20,29,29,41,43,63],
     "Crusher": [50,74,75,108,114,171],
-    "Cupid": [50,74,75,110,113,168],
+    "Cupid": [50,74,75,111,113,168],
     "Deadeye": [25,45,45,74,75,123],
     "Deadly": [2,3,4,6,7,10],
     "Disarm": [3,5,5,9,9,15],
@@ -312,7 +313,7 @@
     "Empower": [50,89,90,147,152,245],
     "Eviscerate": [15,19,19,25,25,34],
     "Execute": [15,18,18,22,23,30],
-    "Expose": [7,9,10,14,14,21],
+    "Expose": [7,9,9,14,14,21],
     "Finale": [10,12,12,15,13,18],
     "Focus": [15,19,19,24,25,35],
     "Frenzy": [5,7,7,10,10,14],
@@ -327,7 +328,7 @@
     "Penetrate": [25,30,30,37,38,49],
     "Plunder": [20,26,26,35,35,50],
     "Powerful": [15,22,22,32,33,50],
-    "Proficience": [20,28,28,39,40,59],
+    "Proficience": [20,28,28,39,40,60],
     "Puncture": [15,20,20,27,28,38],
     "Quicken": [50,89,90,149,150,245],
     "Rage": [4,6,4,11,11,18],
@@ -336,9 +337,9 @@
     "Slow": [20,29,29,42,43,64],
     "Smurf": [1,1,2,3,3,5],
     "Specialist": [20,28,28,39,40,59],
-    "Stricken": [30,43,44,63,74,99],
+    "Stricken": [30,43,44,63,69,99],
     "Stun": [10,16,16,25,25,40],
-    "Suppress": [25,32,32,42,43,51],
+    "Suppress": [25,32,30,42,43,51],
     "Sure Shot": [3,4,5,8,8,12],
     "Throttle": [50,74,75,111,113,170],
     "Warlord": [15,20,20,27,28,45],
@@ -428,6 +429,9 @@
   };
 
   const weaponBonusDB = makeDB(weaponBonuses);
+  for (const [alias, original] of Object.entries({Poison:"Poisoned", Demoralize:"Demoralized", Lacerate:"Laceration"})) {
+    weaponBonusDB[normalize(alias)] = weaponBonusDB[normalize(original)];
+  }
   const armourBonusDB = makeDB(armourBonuses);
 
   const tiers = ['yellow','orange','red'];
@@ -1615,7 +1619,7 @@
   update();
 
   console.info(
-    '[Torn Equipment Roll Ranges] v1.9.15 loaded.\n' +
+    '[Torn Equipment Roll Ranges] v2.0.0-rc.1 loaded.\n' +
     Object.keys(weapons).length + ' weapon stat entries\n' +
     Object.keys(armour).length + ' armour stat entries\n' +
     Object.keys(weaponBonuses).length + ' weapon bonus entries\n' +
