@@ -2,9 +2,12 @@
 // ==UserScript==
 // @name         Torn - Equipment Roll Ranges
 // @namespace    torn-equipment-roll-ranges
-// @version      1.8.0
+// @version      1.9.1
 // @description  Combined weapon, armour and Ranked War bonus grading with adaptive inventory alignment.
 // @match        https://www.torn.com/item.php*
+// @match        https://www.torn.com/displaycase.php*
+// @updateURL    https://raw.githubusercontent.com/LliamHinds/Torn-Userscripts/dev/equipment-roll-ranges.user.js
+// @downloadURL  https://raw.githubusercontent.com/LliamHinds/Torn-Userscripts/dev/equipment-roll-ranges.user.js
 // @run-at       document-idle
 // @grant        none
 // ==/UserScript==
@@ -250,6 +253,7 @@
     "Springfield 1911-A1": "Springfield 1911",
     "Raven MP-25": "Raven MP25",
     "MP40": "MP 40",
+    "Taurus PT92": "Taurus",
     "AK-74U": "AK74U",
     "M16A2 Rifle": "M16 A2 Rifle"
   };
@@ -1324,7 +1328,7 @@
         // to avoid touching armour prices.
 
         const attachmentWidth = 40;
-        const priceWidth = mixed ? 92 : 80;
+        const priceWidth = mixed ? 88 : 80;
 
         columns =
           `66px 66px ${attachmentWidth}px ` +
@@ -1368,7 +1372,68 @@
   // INVENTORY UPDATE
   // ==========================================
 
+
+  const displayStyle = document.createElement('style');
+  displayStyle.textContent = `
+    ul.display-cabinet > li.ter-display .item-bonuses {height:auto!important;min-height:0!important;overflow:visible!important}
+    ul.display-cabinet > li.ter-display .infobonuses {display:none!important}
+    ul.display-cabinet > li.ter-display {height:auto!important;min-height:0!important}
+    .ter-display-panel {position:static!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:2px!important;width:104px!important;margin:3px auto!important;padding:0!important;box-sizing:border-box!important;--ter-card-width:104px}
+    .ter-display-stats {display:flex!important;justify-content:center!important;gap:4px!important;width:104px!important}
+    .ter-display-stats > span {display:flex!important;flex-direction:column!important;align-items:center!important;position:static!important;width:49px!important;margin:0!important}
+    .ter-display-stats .ter-stat {width:49px!important;min-width:49px!important;max-width:49px!important;flex:0 0 auto!important}
+    .ter-display-panel .ter-bonus-card {position:static!important;flex:0 0 22px!important}
+  `;
+  (document.head || document.documentElement).appendChild(displayStyle);
+  const displayCache = new WeakMap();
+  function updateDisplayCases() {
+    for (const tile of document.querySelectorAll('ul.display-cabinet > li')) {
+      const name = tile.querySelector('.b-item-name > span:not(.hide)')?.textContent.trim() || '';
+      const block = tile.querySelector('.item-bonuses');
+      const stats = block?.querySelector('.infobonuses');
+      const find = stat => stats?.querySelector('i.bonus-attachment-item-' + stat + '-bonus')?.closest('span.bonus-attachment');
+      const damage = find('damage'), accuracy = find('accuracy'), defence = find('defence');
+      if (!damage && !accuracy && !defence) {
+        tile.querySelector('.ter-display-panel')?.remove();
+        setClass(tile,'ter-display',false);
+        displayCache.delete(tile);
+        continue;
+      }
+      const icons = [...block.querySelectorAll('.iconsbonuses > span.bonus-attachment-icons[title]')];
+      const rarity = getRarity(tile);
+      const signature = JSON.stringify([name,rarity,stats.textContent,icons.map(i=>i.title)]);
+      const old = displayCache.get(tile);
+      if (old?.signature === signature && old.block === block && old.panel.isConnected) continue;
+      tile.querySelector('.ter-display-panel')?.remove();
+      const panel = document.createElement('div');
+      panel.className = 'ter-display-panel';
+      const line = document.createElement('div');
+      line.className = 'ter-display-stats';
+      const clone = (node,label) => {
+        if (!node) return null;
+        const cell = document.createElement('span');
+        const value = document.createElement('span');
+        value.className = 'label-value';
+        value.textContent = node.querySelector('.label-value')?.textContent || node.textContent;
+        cell.title = label;
+        cell.append(value);
+        line.append(cell);
+        return cell;
+      };
+      const isArmour = Boolean(defence);
+      processStats({isArmour,damage:clone(damage,'Damage'),accuracy:clone(accuracy,'Accuracy'),defence:clone(defence,'Defence'),statRanges:(isArmour?armourDB:weaponDB)[normalize(name)]});
+      panel.append(line);
+      const bonuses = icons.map(parseBonus).filter(Boolean);
+      const ranges = isArmour ? bonuses.map(b=>getArmourRange(name,b)) : resolveWeaponRanges(bonuses,rarity);
+      bonuses.forEach((b,i)=>panel.append(renderBonusCard(b,ranges[i])));
+      block.insertAdjacentElement('afterend',panel);
+      setClass(tile,'ter-display',true);
+      displayCache.set(tile,{signature,block,panel});
+    }
+  }
+
   function update() {
+    updateDisplayCases();
 
     for (const list of document.querySelectorAll(
       'ul.itemsList'
@@ -1437,7 +1502,7 @@
   update();
 
   console.info(
-    '[Torn Equipment Roll Ranges] v1.8.0 loaded.\n' +
+    '[Torn Equipment Roll Ranges] v1.9.1 loaded.\n' +
     Object.keys(weapons).length + ' weapon stat entries\n' +
     Object.keys(armour).length + ' armour stat entries\n' +
     Object.keys(weaponBonuses).length + ' weapon bonus entries\n' +
