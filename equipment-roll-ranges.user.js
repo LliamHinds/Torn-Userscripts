@@ -2,7 +2,7 @@
 // ==UserScript==
 // @name         Torn - Equipment Roll Ranges
 // @namespace    torn-equipment-roll-ranges
-// @version      1.9.1
+// @version      1.9.2
 // @description  Combined weapon, armour and Ranked War bonus grading with adaptive inventory alignment.
 // @match        https://www.torn.com/item.php*
 // @match        https://www.torn.com/displaycase.php*
@@ -1063,6 +1063,54 @@
   // BONUS CARD RENDERER
   // ==========================================
 
+
+  let activeTooltip;
+  function hideBonusTooltip() {
+    activeTooltip?.remove();
+    activeTooltip = null;
+  }
+  function showBonusTooltip(card, bonus, range, grade, original) {
+    hideBonusTooltip();
+    const tip = document.createElement('div');
+    tip.setAttribute('role','tooltip');
+    Object.assign(tip.style,{
+      position:'fixed',zIndex:'2147483647',pointerEvents:'none',
+      background:'#303030',color:'#eee',border:'1px solid #666',
+      borderRadius:'5px',padding:'9px 11px',width:'260px',
+      maxWidth:'calc(100vw - 16px)',boxSizing:'border-box',
+      font:'12px/1.4 Arial,sans-serif',boxShadow:'0 3px 12px #0008',
+      whiteSpace:'normal',textAlign:'left'
+    });
+    const add = (value, styles={}) => {
+      const el = document.createElement('div');
+      el.textContent = value;
+      Object.assign(el.style,styles);
+      tip.append(el);
+    };
+    add(bonus.name + (bonus.value === null ? '' : ' · ' + bonus.value + bonus.unit),{fontWeight:'bold',fontSize:'13px',marginBottom:'5px'});
+    add(original.replace(/^\s*[^\n]+\n/,'').trim() || bonus.description);
+    const rule = document.createElement('div');
+    Object.assign(rule.style,{borderTop:'1px solid #666',margin:'7px 0'});
+    tip.append(rule);
+    if (range) {
+      const tier = range.tier.charAt(0).toUpperCase()+range.tier.slice(1);
+      add(tier+' range: '+grade.limits.slice(1,-1));
+    }
+    const roll = grade.detail.match(/Bonus roll: ([\d.]+%)/);
+    add(roll ? 'Roll quality: '+roll[1] : grade.detail,{fontWeight:'bold',marginTop:'3px'});
+    if (range?.inferred) add('Rarity inferred from documented ranges.',{color:'#bbb',fontSize:'11px',marginTop:'5px'});
+    document.body.append(tip);
+    activeTooltip = tip;
+    const rect = card.getBoundingClientRect();
+    const x = Math.max(8,Math.min(rect.left,window.innerWidth-tip.offsetWidth-8));
+    const y = rect.bottom+6+tip.offsetHeight <= window.innerHeight ? rect.bottom+6 : Math.max(8,rect.top-tip.offsetHeight-6);
+    tip.style.left=x+'px';
+    tip.style.top=y+'px';
+  }
+  window.addEventListener('scroll',hideBonusTooltip,true);
+  window.addEventListener('resize',hideBonusTooltip);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')hideBonusTooltip();});
+
   function renderBonusCard(bonus,range) {
 
     const grade = gradeBonus(bonus,range);
@@ -1095,8 +1143,13 @@
       .replace(/<br\s*\/?>/gi,'\n')
       .replace(/<[^>]*>/g,'');
 
-    card.title =
-      `${original}\n\n${grade.detail}`;
+    card.setAttribute('aria-label', original + '\n' + grade.detail);
+    card.tabIndex = 0;
+    const show = () => showBonusTooltip(card, bonus, range, grade, original);
+    card.addEventListener('mouseenter', show);
+    card.addEventListener('focus', show);
+    card.addEventListener('mouseleave', hideBonusTooltip);
+    card.addEventListener('blur', hideBonusTooltip);
 
     return card;
   }
@@ -1377,8 +1430,9 @@
   displayStyle.textContent = `
     ul.display-cabinet > li.ter-display .item-bonuses {height:auto!important;min-height:0!important;overflow:visible!important}
     ul.display-cabinet > li.ter-display .infobonuses {display:none!important}
-    ul.display-cabinet > li.ter-display {height:auto!important;min-height:0!important}
-    .ter-display-panel {position:static!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:2px!important;width:104px!important;margin:3px auto!important;padding:0!important;box-sizing:border-box!important;--ter-card-width:104px}
+    ul.display-cabinet > li.ter-display {height:218px!important;min-height:218px!important;box-sizing:border-box!important}
+    ul.display-cabinet > li:nth-child(6n+1) {clear:left!important}
+    .ter-display-panel {position:static!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:2px!important;width:104px!important;margin:1px auto!important;padding:0!important;box-sizing:border-box!important;--ter-card-width:104px}
     .ter-display-stats {display:flex!important;justify-content:center!important;gap:4px!important;width:104px!important}
     .ter-display-stats > span {display:flex!important;flex-direction:column!important;align-items:center!important;position:static!important;width:49px!important;margin:0!important}
     .ter-display-stats .ter-stat {width:49px!important;min-width:49px!important;max-width:49px!important;flex:0 0 auto!important}
@@ -1502,7 +1556,7 @@
   update();
 
   console.info(
-    '[Torn Equipment Roll Ranges] v1.9.1 loaded.\n' +
+    '[Torn Equipment Roll Ranges] v1.9.2 loaded.\n' +
     Object.keys(weapons).length + ' weapon stat entries\n' +
     Object.keys(armour).length + ' armour stat entries\n' +
     Object.keys(weaponBonuses).length + ' weapon bonus entries\n' +
