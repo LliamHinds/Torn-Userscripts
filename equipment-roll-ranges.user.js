@@ -2,7 +2,7 @@
 // ==UserScript==
 // @name         Torn - Equipment Roll Ranges
 // @namespace    torn-equipment-roll-ranges
-// @version      2.0.0-rc.4
+// @version      2.0.0-rc.5
 // @description  Combined weapon, armour and Ranked War bonus grading with adaptive inventory alignment.
 // @match        https://www.torn.com/item.php*
 // @match        https://www.torn.com/displaycase.php*
@@ -1099,6 +1099,7 @@
   const statTooltipData = new WeakMap();
   function tooltipRollColour(p) { return rollColour(p,true).replace('45%, 36%','65%, 70%'); }
   function bindTooltip(el, show) {
+    if (el.closest('.ter-display-panel')) return;
     const delayed = () => { hideBonusTooltip(); tooltipTimer = setTimeout(()=>{if(el.isConnected)show();},250); };
     el.addEventListener('mouseenter',delayed);
     el.addEventListener('focus',show);
@@ -1502,7 +1503,7 @@
       const icons = [...block.querySelectorAll('.iconsbonuses > span.bonus-attachment-icons[title]')];
       const rarity = getRarity(tile);
       const statValue = node => node?.querySelector('.label-value')?.textContent.trim() || '';
-      const signature = JSON.stringify([name,rarity,statValue(damage),statValue(accuracy),statValue(defence),icons.map(i=>i.title)]);
+      const signature = JSON.stringify([name,rarity,statValue(damage),statValue(accuracy),statValue(defence),icons.map(i=>{const b=parseBonus(i);return b?[b.key,b.value,b.unit,b.description]:null;})]);
       const old = displayCache.get(tile);
       if (old?.signature === signature && old.panel.isConnected && old.panel.parentElement === block.parentElement) {
         if (old.panel.previousElementSibling !== block) block.insertAdjacentElement('afterend',old.panel);
@@ -1533,6 +1534,12 @@
       bonuses.forEach((b,i)=>panel.append(renderBonusCard(b,ranges[i])));
       if (bonuses.length === 1 && tile.parentElement.querySelector('.ter-display-panel[data-bonus-count="2"]')) panel.classList.add('ter-reserve-bonus');
       panel.dataset.bonusCount = String(bonuses.length);
+      // Display Case uses native tooltips, avoiding floating DOM feedback.
+      for (const el of panel.querySelectorAll('.ter-stat,.ter-bonus-card')) {
+        const replacement = el.cloneNode(true);
+        replacement.title = el.getAttribute('aria-label') || el.title || el.textContent;
+        el.replaceWith(replacement);
+      }
       block.insertAdjacentElement('afterend',panel);
       setClass(tile,'ter-display',true);
       displayCache.set(tile,{signature,block,panel});
@@ -1634,7 +1641,7 @@
   runUpdate();
 
   console.info(
-    '[Torn Equipment Roll Ranges] v2.0.0-rc.4 loaded.\n' +
+    '[Torn Equipment Roll Ranges] v2.0.0-rc.5 loaded.\n' +
     Object.keys(weapons).length + ' weapon stat entries\n' +
     Object.keys(armour).length + ' armour stat entries\n' +
     Object.keys(weaponBonuses).length + ' weapon bonus entries\n' +
